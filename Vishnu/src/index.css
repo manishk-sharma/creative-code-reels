@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #050b24;
+  color: #f5f3ff;
+}
+
+body {
+  font: 400 17px/1.4 'Cormorant Garamond', Georgia, serif;
+}
+
+canvas {
+  touch-action: none;
+}
+
+[lang='sa'] {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  color: #d4af37;
+}
+
+.ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+header {
+  padding: 28px 32px;
+  text-shadow: 0 1px 12px #050b24;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+header p {
+  margin: 4px 0 0;
+}
+
+footer {
+  padding: 16px 24px 20px;
+  background: rgb(5 11 36 / 0.6);
+  pointer-events: auto;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+}
+
+button,
+select {
+  font: inherit;
+  color: #f5f3ff;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-pressed='true'] {
+  color: #d4af37;
+  border-color: #d4af37;
+}
+
+:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
+option {
+  color: #050b24;
+}
+
+.show {
+  position: fixed;
+  right: 24px;
+  bottom: 16px;
+}
+
+.notice {
+  align-self: center;
+  max-width: 520px;
+  padding: 12px 20px;
+  background: rgb(5 11 36 / 0.88);
+  border: 1px solid #d4af37;
+  pointer-events: auto;
+}
+
+.notice p {
+  margin: 4px 0;
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #050b24;
+  transition: opacity 1.4s, visibility 1.4s;
+}
+
+.loading.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#050b24 62%, transparent 63%), conic-gradient(#d4af37 var(--p), #17113f 0);
+}
+
+.ring span {
+  font: 60px 'Tiro Devanagari Sanskrit', serif;
+  color: #d4af37;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.fatal {
+  padding: 48px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 18px;
+  }
+  footer {
+    padding: 10px 16px;
+  }
+  nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring span {
+    animation: none;
+  }
+}
